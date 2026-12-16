@@ -29,8 +29,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .isl{position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;background:#111111;border-radius:99px;z-index:2}
 .view{flex:1;overflow-y:auto;padding:6px 20px 22px;display:none;flex-direction:column;gap:14px}
 .view.on{display:flex}
-.view.on>:not(.fade):not(.f):not(.tz):not(.secret):not(#go4):not(.grow){animation:in .6s cubic-bezier(.25,.8,.3,1) both}
-.view.on>:nth-child(1){animation-delay:.05s}.view.on>:nth-child(2){animation-delay:.2s}.view.on>:nth-child(3){animation-delay:.35s}.view.on>:nth-child(4){animation-delay:.5s}.view.on>:nth-child(5){animation-delay:.65s}.view.on>:nth-child(6){animation-delay:.8s}.view.on>:nth-child(n+7){animation-delay:.95s}
+.view.on>:not(.fade):not(.f):not(.tz):not(.secret):not(#go4):not(.grow){animation:in .4s cubic-bezier(.25,.8,.3,1) both}
+.view.on>:nth-child(1){animation-delay:0s}.view.on>:nth-child(2){animation-delay:.08s}.view.on>:nth-child(3){animation-delay:.16s}.view.on>:nth-child(4){animation-delay:.24s}.view.on>:nth-child(5){animation-delay:.32s}.view.on>:nth-child(6){animation-delay:.4s}.view.on>:nth-child(n+7){animation-delay:.48s}
 .scr{overflow:hidden}
 @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .kick{color:var(--acc);font-weight:600;font-size:14px}
@@ -198,9 +198,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     tt.forEach(clearTimeout); tt = [];
     const ps = [...document.querySelectorAll('#tz p')], sec = $('#secret'), go = $('#go4');
     ps.forEach(x => x.classList.remove('on')); sec.classList.remove('on'); go.classList.remove('on');
-    ps.forEach((x, i) => tt.push(setTimeout(() => x.classList.add('on'), 400 + i * 1100)));
-    tt.push(setTimeout(() => sec.classList.add('on'), 400 + ps.length * 1100));
-    tt.push(setTimeout(() => go.classList.add('on'), 1000 + ps.length * 1100));
+    ps.forEach((x, i) => tt.push(setTimeout(() => x.classList.add('on'), 250 + i * 650)));
+    tt.push(setTimeout(() => sec.classList.add('on'), 250 + ps.length * 650));
+    tt.push(setTimeout(() => go.classList.add('on'), 600 + ps.length * 650));
   }
   const ar1 = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   function extract() {
@@ -209,24 +209,24 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     [...fs, doc, $('#cnt'), $('#acc')].forEach(x => x.classList.remove('on'));
     doc.classList.remove('run'); $('#bar').style.width = '0'; $('#pct').textContent = '٠٪'; $('#dls').firstChild.textContent = 'جارٍ التنزيل… ';
     st.textContent = 'وصل الحين';
-    tt.push(setTimeout(() => nt.classList.add('on'), 500));
-    tt.push(setTimeout(() => { nt.classList.remove('on'); doc.classList.add('on'); }, 3000));
+    tt.push(setTimeout(() => nt.classList.add('on'), 250));
+    tt.push(setTimeout(() => { nt.classList.remove('on'); doc.classList.add('on'); }, 1700));
     tt.push(setTimeout(() => {
       let v = 0;
       timer = setInterval(() => {
-        v = Math.min(100, v + 2);
+        v = Math.min(100, v + 4);
         $('#bar').style.width = v + '%'; $('#pct').textContent = ar1(v) + '٪';
         if (v >= 100) {
           clearInterval(timer);
           $('#dls').firstChild.textContent = 'تم التنزيل · دعوة خاصة باسمك '; $('#pct').textContent = '';
           doc.classList.add('run'); st.textContent = 'جارٍ القراءة…';
-          fs.forEach((f, i) => tt.push(setTimeout(() => f.classList.add('on'), 1400 + i * 1100)));
-          const end = 1400 + fs.length * 1100;
+          fs.forEach((f, i) => tt.push(setTimeout(() => f.classList.add('on'), 500 + i * 450)));
+          const end = 500 + fs.length * 450;
           tt.push(setTimeout(() => { st.textContent = 'بانتظار مراجعتك'; $('#cnt').classList.add('on'); }, end));
-          tt.push(setTimeout(() => $('#acc').classList.add('on'), end + 700));
+          tt.push(setTimeout(() => $('#acc').classList.add('on'), end + 300));
         }
       }, 60);
-    }, 3600));
+    }, 2000));
   }
 
 
