@@ -60,7 +60,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
    <div class="center">
     <div class="kick">معرض مشاريع التخرج ٢٠٢٦</div>
     <h1 style="font-size:28px;margin-top:4px">عندك دعوة مقفلة</h1>
-    <p class="sub" style="margin-top:6px">أنشئ حسابك عشان نفتحها لك. الدعوة باسمك.</p>
+    <p class="sub" style="margin-top:6px">أنشئ حسابك عشان نفتحها لك.</p>
    </div>
    <form id="signup" class="card" novalidate>
     <label for="nm">اسمك</label>
@@ -166,7 +166,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     <p style="margin:8px 0 0;font-size:14px;color:var(--acc)">بإشراف: د. إيناس بوقس</p>
    </div>
    <p class="sub center" style="font-size:13px">كلية الحاسبات · قسم هندسة البرمجيات · جامعة أم القرى<br>نسعد بحضوركم ومشاركتنا فرحة الإنجاز</p>
-   <button class="link" type="button" id="reset" style="align-self:center">مو أنت؟ غيّر الاسم</button>
+   <button class="sec" type="button" id="reset">شوف الدعوة من البداية</button>
   </section>
  </div>
 </div>
@@ -234,10 +234,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     setName(n); show(2);
   });
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(+b.dataset.go); });
-  $('#reset').addEventListener('click', () => {
-    try { localStorage.removeItem('hv_name'); } catch (_) {}
-    $('#nm').value = ''; setName(''); show(1);
-  });
+  $('#reset').addEventListener('click', () => show(2));
 
   let saved = '';
   try { saved = localStorage.getItem('hv_name') || ''; } catch (_) {}
