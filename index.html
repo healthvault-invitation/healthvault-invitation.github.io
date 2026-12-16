@@ -29,6 +29,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .isl{position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;background:#111111;border-radius:99px;z-index:2}
 .view{flex:1;overflow-y:auto;padding:6px 20px 22px;display:none;flex-direction:column;gap:14px}
 .view.on{display:flex}
+.view>*{flex-shrink:0}
 .view.on>:not(.fade):not(.f):not(.tz):not(.secret):not(#go4):not(.grow){animation:in .4s cubic-bezier(.25,.8,.3,1) both}
 .view.on>:nth-child(1){animation-delay:0s}.view.on>:nth-child(2){animation-delay:.08s}.view.on>:nth-child(3){animation-delay:.16s}.view.on>:nth-child(4){animation-delay:.24s}.view.on>:nth-child(5){animation-delay:.32s}.view.on>:nth-child(6){animation-delay:.4s}.view.on>:nth-child(n+7){animation-delay:.48s}
 .scr{overflow:hidden}
@@ -165,8 +166,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
    </div>
    <div class="card team">
     <h3 style="font-size:16px;color:var(--acc)">فريق العمل</h3>
-    <ul><li>نهال جلال غالب</li><li>شهد محمد الحربي</li><li>ضحى عبدالله ال تميم</li><li>ريناد عبدالله الزهراني</li><li>سلمى بندر راوه</li><li>ميرال سعد اللحياني</li></ul>
-    <p style="margin:8px 0 0;font-size:14px;color:var(--acc)">بإشراف: د. إناس بوقس</p>
+    <ul><li>نهال جلال غالب</li><li>شهد محمد الحربي</li><li>ضحى عبدالله ال تميم</li><li>رناد عبدالله الزهراني</li><li>سلمى بندر راوه</li><li>ميرال سعد اللحياني</li></ul>
+    <p style="margin:8px 0 0;font-size:14px;color:var(--acc)">بإشراف: د. إيناس بوقس</p>
    </div>
    <p class="sub center" style="font-size:13px">كلية الحاسبات · قسم هندسة البرمجيات · جامعة أم القرى<br>نسعد بحضوركم ومشاركتنا فرحة الإنجاز</p>
    <button class="sec" type="button" id="reset">شوف الدعوة من البداية</button>
