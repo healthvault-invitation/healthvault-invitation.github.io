@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوة خاصة · HealthVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D6B70;--acc:#2B9294;--line:#B6E5DE;--paper:#E8F8F5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#E8F8F5,#B6E5DE);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;display:flex;justify-content:center;padding:24px 14px}
+main{width:min(440px,100%);display:flex;flex-direction:column;gap:14px}
+h1{font:700 24px 'Readex Pro',sans-serif;margin:0}
+.sub{margin:0;color:var(--acc);font-size:15px}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+label{font-weight:600;font-size:15px}
+input{width:100%;font:16px 'IBM Plex Sans Arabic',sans-serif;min-height:52px;border:2px solid var(--line);border-radius:16px;padding:0 16px;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:var(--acc)}
+.row{display:flex;gap:10px}
+button{flex:1;font:600 16px 'IBM Plex Sans Arabic',sans-serif;min-height:50px;border-radius:999px;border:0;cursor:pointer}
+.pri{background:var(--ink);color:#fff}.pri:hover{background:var(--acc)}
+.sec{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+canvas{width:100%;height:auto;border-radius:22px;display:block}
+.hint{font-size:13px;color:var(--acc);text-align:center;margin:0}
+</style>
+</head>
+<body>
+<main>
+ <div><h1>دعوة خاصة باسم الضيف</h1><p class="sub">اكتبي الاسم، وتطلع لك الدعوة صورة جاهزة ترسلينها.</p></div>
+ <div class="box">
+  <label for="nm">اسم الضيف</label>
+  <input id="nm" placeholder="مثلًا: أ. نورة" autocomplete="off" maxlength="40">
+  <div class="row">
+   <button class="pri" id="dl" type="button">تحميل الصورة</button>
+   <button class="sec" id="sh" type="button">مشاركة</button>
+  </div>
+ </div>
+ <canvas id="cv" width="1080" height="1920" role="img" aria-label="معاينة الدعوة"></canvas>
+ <p class="hint">الصورة بمقاس ١٠٨٠×١٩٢٠، تصلح للواتساب والستوري.</p>
+</main>
+<script>
+const W = 1080, H = 1920, cv = document.getElementById('cv'), x = cv.getContext('2d');
+const nm = document.getElementById('nm');
+const SHIELD = new Path2D('M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z');
+const PULSE = new Path2D('M14 36h9l4-9 6 16 4-7h9');
+const CHECK = new Path2D('m8 12 3 3 5-6');
+
+function rr(X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function font(w, s, f) { x.font = `${w} ${s}px ${f === 'r' ? "'Readex Pro'" : "'IBM Plex Sans Arabic'"}, sans-serif`; }
+function txt(t, X, Y, align = 'center') { x.direction = 'rtl'; x.textAlign = align; x.fillText(t, X, Y); }
+function fit(t, w, size, min, weight, fam) { let s = size; font(weight, s, fam); while (x.measureText(t).width > w && s > min) { s -= 2; font(weight, s, fam); } return s; }
+
+function draw() {
+  const name = nm.value.trim() || 'اسم الضيف';
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
+  // background
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#E8F8F5'); g.addColorStop(1, '#B6E5DE');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // phone
+  x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 70; x.shadowOffsetY = 36;
+  x.fillStyle = '#111111'; rr(90, 60, 900, 1800, 120); x.fill(); x.restore();
+  x.fillStyle = '#E8F8F5'; rr(114, 84, 852, 1752, 98); x.fill();
+  x.fillStyle = '#111111'; rr(430, 108, 220, 62, 31); x.fill();
+  // status bar
+  x.fillStyle = '#1D6B70'; x.font = "600 34px Inter"; x.direction = 'ltr'; x.textAlign = 'left'; x.fillText('11:00', 190, 152);
+  for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(800 + i * 30, 140, 11, 0, 7); x.fill(); }
+  rr(895, 124, 16, 30, 4); x.fill();
+  // logo
+  x.save(); x.shadowColor = 'rgba(29,107,112,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 18;
+  g = x.createLinearGradient(0, 220, 0, 390); g.addColorStop(0, '#2B9294'); g.addColorStop(1, '#1D6B70');
+  x.fillStyle = g; rr(455, 220, 170, 170, 52); x.fill(); x.restore();
+  x.save(); x.translate(540 - 30 * 1.7, 305 - 35 * 1.7); x.scale(1.7, 1.7);
+  x.lineJoin = 'round'; x.lineCap = 'round';
+  x.strokeStyle = '#B6E5DE'; x.lineWidth = 3.4; x.stroke(SHIELD);
+  x.strokeStyle = '#fff'; x.lineWidth = 3.6; x.stroke(PULSE); x.restore();
+  // titles
+  x.fillStyle = '#2B9294'; font(600, 32); txt('معرض مشاريع التخرج ٢٠٢٦', 540, 460);
+  x.fillStyle = '#1D6B70'; font(700, 70, 'r'); txt('دعوة خاصة', 540, 548);
+  // name card
+  x.fillStyle = '#fff'; rr(164, 590, 752, 200, 40); x.fill();
+  x.strokeStyle = '#B6E5DE'; x.lineWidth = 3; x.stroke();
+  x.fillStyle = '#2B9294'; font(500, 30); txt('إلى', 540, 650);
+  x.fillStyle = '#1D6B70'; fit(name, 680, 68, 36, 700, 'r'); txt(name, 540, 740);
+  x.fillStyle = '#1D6B70'; font(500, 32); txt('يسعدنا حضورك ومشاركتنا فرحة الإنجاز', 540, 850);
+  // fields
+  const F = [['المناسبة', 'معرض مشاريع التخرج'], ['التاريخ', 'الخميس ١٧ ديسمبر ٢٠٢٦'], ['الوقت', '١١ صباحًا – ١ ظهرًا'], ['المكان', 'قاعة الجوهرة، جامعة أم القرى']];
+  F.forEach(([k, v], i) => {
+    const Y = 890 + i * 140;
+    x.fillStyle = '#fff'; rr(164, Y, 752, 120, 34); x.fill();
+    x.strokeStyle = '#B6E5DE'; x.lineWidth = 3; x.stroke();
+    x.fillStyle = '#2B9294'; font(400, 26); txt(k, 870, Y + 44, 'right');
+    x.fillStyle = '#1D6B70'; fit(v, 560, 36, 26, 700); txt(v, 870, Y + 94, 'right');
+    x.save(); x.translate(214 - 12 * 2.4, Y + 60 - 12 * 2.4); x.scale(2.4, 2.4);
+    x.strokeStyle = '#2B9294'; x.lineWidth = 2.2; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); x.arc(12, 12, 10, 0, 7); x.stroke(); x.stroke(CHECK); x.restore();
+  });
+  // team message
+  const HY = 1470;
+  g = x.createLinearGradient(164, 0, 916, 0); g.addColorStop(0, '#E8F8F5'); g.addColorStop(.5, '#B6E5DE'); g.addColorStop(1, '#E8F8F5');
+  x.fillStyle = g; rr(164, HY, 752, 160, 34); x.fill();
+  x.fillStyle = '#1D6B70'; font(600, 36, 'r'); txt('فريق HealthVault متحمّس لشوفتك ✨', 540, HY + 66);
+  x.fillStyle = '#2B9294'; fit('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 700, 29, 22, 500); txt('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 540, HY + 122);
+  // footer
+  x.fillStyle = '#2B9294'; font(400, 26); txt('كلية الحاسبات · قسم هندسة البرمجيات · جامعة أم القرى', 540, 1700);
+  x.fillStyle = '#1D6B70'; font(500, 26); txt('بإشراف: د. إناس بوقس', 540, 1745);
+}
+
+function fileName() { return 'دعوة ' + (nm.value.trim() || 'خاصة') + '.png'; }
+function blob() { return new Promise(r => cv.toBlob(r, 'image/png')); }
+let dlNs = null;
+if (window.claude && claude.use) claude.use('downloads').then(n => { dlNs = n; }).catch(() => {});
+document.getElementById('dl').onclick = async () => {
+  const b = await blob();
+  if (dlNs) {
+    try { await dlNs.save({ filename: fileName(), data: b }); } catch (e) { if (e && e.code !== 'declined') alert('ما قدرنا نحفظ الصورة هنا. افتحي الرابط في المتصفح وجربي.'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = fileName(); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+const sh = document.getElementById('sh');
+sh.onclick = async () => {
+  const f = new File([await blob()], fileName(), { type: 'image/png' });
+  try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== 'AbortError') document.getElementById('dl').click(); }
+};
+if (!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }))) sh.style.display = 'none';
+
+const q = new URLSearchParams(location.search).get('name'); if (q) nm.value = q;
+nm.addEventListener('input', draw);
+Promise.all(["700 70px 'Readex Pro'", "600 36px 'Readex Pro'", "400 26px 'IBM Plex Sans Arabic'", "500 30px 'IBM Plex Sans Arabic'", "600 32px 'IBM Plex Sans Arabic'", "700 36px 'IBM Plex Sans Arabic'", "600 34px Inter"].map(f => document.fonts.load(f, 'دعوة HealthVault'))).catch(() => {}).finally(draw);
+draw();
+</script>
+</body>
+</html>
