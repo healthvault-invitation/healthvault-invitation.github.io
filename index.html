@@ -8,13 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#0C3B39;--soft:#3D6E69;--card:#FFFFFF;--paper:#F4FBF9;--line:#D5ECE7;--acc:#2E7F78;--deep:#0F3D38;--mint:#9FE0D6}
+:root{color-scheme:light;--ink:#1D6B70;--soft:#1D6B70;--card:#FFFFFF;--paper:#E8F8F5;--line:#B6E5DE;--acc:#2B9294;--deep:#1D6B70;--mint:#B6E5DE}
 *{box-sizing:border-box;min-width:0}
-html{background:#9ED6CC}
-body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#E6F6F2 0%,#9ED6CC 100%);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;display:grid;place-items:center;padding:14px;overflow-x:clip}
+html{background:#B6E5DE}
+body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#E8F8F5 0%,#B6E5DE 100%);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;display:grid;place-items:center;padding:14px;overflow-x:clip}
 h1,h2,h3{font-family:'Readex Pro',sans-serif;margin:0;line-height:1.25}
 button,.btn{font:600 17px 'IBM Plex Sans Arabic',sans-serif;min-height:52px;border-radius:999px;border:0;cursor:pointer;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%}
-.pri{background:var(--deep);color:#fff}.pri:hover{background:#12504D}.pri:disabled{opacity:.45;cursor:default}
+.pri{background:var(--deep);color:#fff}.pri:hover{background:#2B9294}.pri:disabled{opacity:.45;cursor:default}
 .sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .link{background:none;color:var(--acc);min-height:44px;font-size:15px;width:auto;padding:0 8px}
 button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -23,10 +23,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 </head>
 <body>
 <style>
-.phone{width:min(410px,100%);height:min(860px,calc(100dvh - 28px));min-height:640px;background:#0C2826;border-radius:52px;padding:11px;box-shadow:0 40px 80px rgba(12,59,57,.3)}
+.phone{width:min(410px,100%);height:min(860px,calc(100dvh - 28px));min-height:640px;background:#1D6B70;border-radius:52px;padding:11px;box-shadow:0 40px 80px rgba(29,107,112,.3)}
 .scr{height:100%;background:var(--paper);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .bar{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 14px Inter,sans-serif;direction:ltr;color:var(--ink)}
-.isl{position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;background:#0C2826;border-radius:99px;z-index:2}
+.isl{position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;background:#1D6B70;border-radius:99px;z-index:2}
 .view{flex:1;overflow-y:auto;padding:6px 20px 22px;display:none;flex-direction:column;gap:14px}
 .view.on{display:flex;animation:in .45s ease both}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -43,10 +43,10 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
  <div class="scr">
   <div class="isl" aria-hidden="true"></div>
   <div class="bar" aria-hidden="true"><span id="clock">9:41</span><span>●●● ▮</span></div>
-  <div class="notif" id="notif" role="status"><div class="ic"><svg viewBox="0 0 60 70" style="width:24px;height:28px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>مستند جديد</b><span>وصلتك دعوة باسمك. جارٍ تنزيلها…</span></div></div>
+  <div class="notif" id="notif" role="status"><div class="ic"><svg viewBox="0 0 60 70" style="width:24px;height:28px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#B6E5DE" stroke-width="4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>مستند جديد</b><span>وصلتك دعوة باسمك. جارٍ تنزيلها…</span></div></div>
 
   <style>
-  .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#12504D,#0C3B39);display:grid;place-items:center;margin:26px auto 6px;box-shadow:0 14px 30px rgba(12,59,57,.25)}
+  .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#2B9294,#1D6B70);display:grid;place-items:center;margin:26px auto 6px;box-shadow:0 14px 30px rgba(29,107,112,.25)}
   .lock svg{width:42px;height:42px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   label{font-weight:600;font-size:15px}
   input{width:100%;font:16px 'IBM Plex Sans Arabic',sans-serif;min-height:54px;border:2px solid var(--line);border-radius:16px;padding:0 16px;background:#fff;color:var(--ink);margin-top:6px}
@@ -56,7 +56,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   </style>
   <!-- 1. sign up -->
   <section class="view on" id="v1" aria-label="إنشاء حساب">
-   <div class="lock" role="img" aria-label="شعار التطبيق"><svg viewBox="0 0 60 70" style="width:48px;height:56px;fill:none;stroke:none"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="3.4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="lock" role="img" aria-label="شعار التطبيق"><svg viewBox="0 0 60 70" style="width:48px;height:56px;fill:none;stroke:none"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#B6E5DE" stroke-width="3.4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div class="center">
     <div class="kick">معرض مشاريع التخرج ٢٠٢٦</div>
     <h1 style="font-size:28px;margin-top:4px">عندك دعوة مقفلة</h1>
@@ -76,13 +76,13 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .tz{display:flex;flex-direction:column;gap:18px;padding:18px 0 8px}
   .tz p{margin:0;font:600 25px/1.5 'Readex Pro',sans-serif;opacity:0;transform:translateY(10px);transition:.6s}
   .tz p.on{opacity:1;transform:none}
-  .tz p span{color:var(--acc)}
-  .secret{background:linear-gradient(180deg,#12504D,#0C3B39);color:#fff;border-radius:26px;padding:34px 18px;text-align:center;position:relative;overflow:hidden;opacity:0;transition:.6s}
+  .tz p span{color:#2B9294}
+  .secret{background:linear-gradient(180deg,#2B9294,#1D6B70);color:#fff;border-radius:26px;padding:34px 18px;text-align:center;position:relative;overflow:hidden;opacity:0;transition:.6s}
   .secret.on{opacity:1}
   .secret svg{width:56px;height:66px}
   .blur{font:700 32px Inter,sans-serif;direction:ltr;filter:blur(9px);user-select:none;margin:6px 0 2px;letter-spacing:-1px}
-  .secret small{color:#9FE0D6;font-size:14px}
-  .shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(159,224,214,.25) 50%,transparent 70%);animation:sh 2.6s ease-in-out infinite}
+  .secret small{color:#B6E5DE;font-size:14px}
+  .shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(182,229,222,.25) 50%,transparent 70%);animation:sh 2.6s ease-in-out infinite}
   @keyframes sh{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
   #go4{opacity:0;transition:.5s}#go4.on{opacity:1}
   </style>
@@ -96,7 +96,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
    </div>
    <div class="secret" id="secret">
     <div class="shine" aria-hidden="true"></div>
-    <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="3"/><rect x="21" y="33" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M25 33v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#B6E5DE" stroke-width="3"/><rect x="21" y="33" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M25 33v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
     <div class="blur" aria-hidden="true">HealthVault</div>
     <small>ينكشف كامل يوم المعرض</small>
    </div>
@@ -106,7 +106,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 
   <style>
   .doc{display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
-  .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(127,211,198,.45),transparent);transform:translateX(100%)}
+  .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(54,201,185,.45),transparent);transform:translateX(100%)}
   .run .scan{animation:sc 1.2s ease-in-out 2}
   @keyframes sc{to{transform:translateX(-100%)}}
   .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--acc);white-space:nowrap}
@@ -115,15 +115,15 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .f small{display:block;font-size:12px;color:var(--soft)}.f strong{font-size:16px}
   .ok{width:26px;height:26px;flex:none;stroke:var(--acc);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
-  .count div{background:linear-gradient(180deg,#12504D,#0C3B39);color:#fff;border-radius:14px;padding:8px 2px}
-  .count b{display:block;font:700 22px 'Readex Pro',sans-serif}.count span{font-size:11px;color:#D5F2EC}
+  .count div{background:linear-gradient(180deg,#2B9294,#1D6B70);color:#fff;border-radius:14px;padding:8px 2px}
+  .count b{display:block;font:700 22px 'Readex Pro',sans-serif}.count span{font-size:11px;color:#E8F8F5}
   .row2{display:flex;gap:10px}.row2>*{flex:1}
-  .notif{position:absolute;top:46px;left:12px;right:12px;z-index:3;background:rgba(255,255,255,.96);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(12,59,57,.22);transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+  .notif{position:absolute;top:46px;left:12px;right:12px;z-index:3;background:rgba(255,255,255,.96);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(29,107,112,.22);transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
   .notif.on{transform:none}
   .notif .ic{width:40px;height:40px;border-radius:12px}
   .notif b{display:block;font-size:15px}.notif span{font-size:13px;color:var(--soft)}
   .prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
-  .prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px}
+  .prog i{display:block;height:100%;width:0;background:#36C9B9;border-radius:9px}
   .fade{opacity:0;transform:translateY(8px);transition:.6s}.fade.on{opacity:1;transform:none}
   </style>
   <!-- 4. invitation -->
@@ -140,11 +140,11 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   </section>
 
   <style>
-  .map{position:relative;height:200px;border-radius:22px;overflow:hidden;background:#CFEDE6;flex:none}
+  .map{position:relative;height:200px;border-radius:22px;overflow:hidden;background:#B6E5DE;flex:none}
   .map>svg{position:absolute;inset:0;width:100%;height:100%}
   .map svg.pin{inset:auto;width:44px;height:56px;top:42%;left:50%;transform:translate(-50%,-100%);animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translate(-50%,-112%)}}
-  .tag{position:absolute;bottom:12px;right:12px;left:12px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px rgba(12,59,57,.15)}
+  .tag{position:absolute;bottom:12px;right:12px;left:12px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px rgba(29,107,112,.15)}
   .tag strong{display:block}.tag span{font-size:13px;color:var(--soft)}
   .team ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:14px}
   </style>
@@ -152,8 +152,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   <section class="view" id="v5" aria-label="المكان">
    <div><div class="kick">تم الحفظ في سجلّك</div><h2 style="font-size:26px">نشوفك هناك يا <span class="nm"></span></h2><p class="sub">الخميس ١٧ ديسمبر ٢٠٢٦، من ١١ صباحًا إلى ١ ظهرًا.</p></div>
    <div class="map" role="img" aria-label="رسم توضيحي لموقع قاعة الجوهرة">
-    <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#CFEDE6"/><path d="M-10 140 C80 120 140 170 230 130 S360 70 420 90" stroke="#fff" stroke-width="18" fill="none"/><path d="M120 -10 L160 220" stroke="#fff" stroke-width="12"/><path d="M300 -10 L270 220" stroke="#fff" stroke-width="10"/><rect x="20" y="15" width="80" height="55" rx="10" fill="#B5DED5"/><rect x="185" y="25" width="70" height="60" rx="10" fill="#B5DED5"/><rect x="320" y="15" width="70" height="45" rx="10" fill="#B5DED5"/></svg>
-    <svg class="pin" viewBox="0 0 46 58" aria-hidden="true"><path d="M23 2C11 2 3 11 3 22c0 15 20 33 20 33s20-18 20-33C43 11 35 2 23 2Z" fill="#0F3D38"/><path d="M12 23h5l3-6 4 11 3-5h6" stroke="#9FE0D6" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#B6E5DE"/><path d="M-10 140 C80 120 140 170 230 130 S360 70 420 90" stroke="#fff" stroke-width="18" fill="none"/><path d="M120 -10 L160 220" stroke="#fff" stroke-width="12"/><path d="M300 -10 L270 220" stroke="#fff" stroke-width="10"/><rect x="20" y="15" width="80" height="55" rx="10" fill="#E8F8F5"/><rect x="185" y="25" width="70" height="60" rx="10" fill="#E8F8F5"/><rect x="320" y="15" width="70" height="45" rx="10" fill="#E8F8F5"/></svg>
+    <svg class="pin" viewBox="0 0 46 58" aria-hidden="true"><path d="M23 2C11 2 3 11 3 22c0 15 20 33 20 33s20-18 20-33C43 11 35 2 23 2Z" fill="#1D6B70"/><path d="M12 23h5l3-6 4 11 3-5h6" stroke="#B6E5DE" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="tag"><strong>قاعة الجوهرة</strong><span>جامعة أم القرى، مكة المكرمة</span></div>
    </div>
    <div class="row2">
