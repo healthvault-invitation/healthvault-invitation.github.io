@@ -14,8 +14,8 @@ html{background:#B6E5DE}
 body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#E8F8F5 0%,#B6E5DE 100%);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;display:grid;place-items:center;padding:14px;overflow-x:clip}
 h1,h2,h3{font-family:'Readex Pro',sans-serif;margin:0;line-height:1.25}
 button,.btn{font:600 17px 'IBM Plex Sans Arabic',sans-serif;min-height:52px;border-radius:999px;border:0;cursor:pointer;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;width:100%}
-.pri{background:var(--deep);color:#fff}.pri:hover{background:#2B9294}.pri:disabled{opacity:.45;cursor:default}
-.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.pri{background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);color:#fff;box-shadow:0 10px 22px rgba(29,107,112,.25)}.pri:hover{filter:brightness(1.06)}.pri:disabled{opacity:.45;cursor:default}
+.sec{background:#fff;color:var(--ink);border:2px solid #2B9294}
 .link{background:none;color:var(--acc);min-height:44px;font-size:15px;width:auto;padding:0 8px}
 button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,7 +24,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 <body>
 <style>
 .phone{width:min(410px,100%);height:min(860px,calc(100dvh - 28px));min-height:640px;background:#111111;border-radius:52px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,.28)}
-.scr{height:100%;background:var(--paper);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scr{height:100%;background:linear-gradient(160deg,#E8F8F5 0%,#B6E5DE 65%,#36C9B9 120%);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .bar{flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 14px Inter,sans-serif;direction:ltr;color:var(--ink)}
 .isl{position:absolute;top:12px;left:50%;width:100px;height:28px;margin-left:-50px;background:#111111;border-radius:99px;z-index:2}
 .view{flex:1;overflow-y:auto;padding:6px 20px 22px;display:none;flex-direction:column;gap:14px}
@@ -36,8 +36,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .kick{color:var(--acc);font-weight:600;font-size:14px}
 .sub{color:var(--soft);margin:0;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
-.ic{width:44px;height:44px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(29,107,112,.08)}
+.ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);display:grid;place-items:center;flex:none}
 .ic svg{width:23px;height:23px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .grow{flex:1}
 @media (max-width:440px){body{padding:8px}.phone{height:calc(100dvh - 16px);min-height:560px;border-radius:44px;padding:9px}.scr{border-radius:36px}}
@@ -50,7 +50,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   <div class="notif" id="notif" role="status"><div class="ic"><svg viewBox="0 0 60 70" style="width:24px;height:28px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#B6E5DE" stroke-width="4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>مستند جديد</b><span>وصلتك دعوة باسمك. جارٍ تنزيلها…</span></div></div>
 
   <style>
-  .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#2B9294,#1D6B70);display:grid;place-items:center;margin:26px auto 6px;box-shadow:0 14px 30px rgba(29,107,112,.25)}
+  .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);display:grid;place-items:center;margin:26px auto 6px;box-shadow:0 14px 30px rgba(29,107,112,.25)}
   .lock svg{width:42px;height:42px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   label{font-weight:600;font-size:15px}
   input{width:100%;font:16px 'IBM Plex Sans Arabic',sans-serif;min-height:54px;border:2px solid var(--line);border-radius:16px;padding:0 16px;background:#fff;color:var(--ink);margin-top:6px}
@@ -76,12 +76,12 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 
   <style>
   .hello{display:flex;align-items:center;gap:12px}
-  .av{width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 20px 'Readex Pro',sans-serif;flex:none}
+  .av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);color:#fff;display:grid;place-items:center;font:700 20px 'Readex Pro',sans-serif;flex:none}
   .tz{display:flex;flex-direction:column;gap:18px;padding:18px 0 8px}
   .tz p{margin:0;font:600 25px/1.5 'Readex Pro',sans-serif;opacity:0;transform:translateY(10px);transition:.6s}
   .tz p.on{opacity:1;transform:none}
   .tz p span{color:#2B9294}
-  .secret{background:linear-gradient(180deg,#2B9294,#1D6B70);color:#fff;border-radius:26px;padding:34px 18px;text-align:center;position:relative;overflow:hidden;opacity:0;transition:.6s}
+  .secret{background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);color:#fff;border-radius:26px;padding:34px 18px;text-align:center;position:relative;overflow:hidden;opacity:0;transition:.6s}
   .secret.on{opacity:1}
   .secret svg{width:56px;height:66px}
   .blur{font:700 32px Inter,sans-serif;direction:ltr;filter:blur(9px);user-select:none;margin:6px 0 2px;letter-spacing:-1px}
@@ -113,13 +113,22 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(54,201,185,.45),transparent);transform:translateX(100%)}
   .run .scan{animation:sc 1.2s ease-in-out 2}
   @keyframes sc{to{transform:translateX(-100%)}}
-  .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--line);color:var(--acc);white-space:nowrap}
-  .f{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;opacity:0;transform:translateY(8px);transition:.4s}
+  .pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:linear-gradient(90deg,#E8F8F5,#B6E5DE);color:var(--deep);white-space:nowrap}
+  .inv{position:relative;background:#fff;border-radius:26px;padding:22px 14px 16px;text-align:center;overflow:hidden;box-shadow:0 14px 30px rgba(29,107,112,.14)}
+  .inv::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:linear-gradient(90deg,#B6E5DE,#36C9B9,#2B9294,#36C9B9,#B6E5DE)}
+  .inv .logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);display:grid;place-items:center;margin:0 auto 8px;box-shadow:0 8px 18px rgba(29,107,112,.25)}
+  .inv h3{font:700 26px 'Readex Pro',sans-serif;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:2px 0 0}
+  .inv .dash{width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,#B6E5DE,#36C9B9);margin:10px auto}
+  .to small{display:block;color:var(--acc);font-size:13px}.to strong{display:block;font:700 24px 'Readex Pro',sans-serif;color:var(--deep);margin-top:2px}
+  .inv .msg{margin:6px 0 12px;font-size:14px;color:var(--deep)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .f{opacity:0;transform:translateY(8px);transition:.4s}
+  .grid .f{background:linear-gradient(160deg,#E8F8F5,#d4f1ec);border-radius:16px;padding:10px 6px}
   .f.on{opacity:1;transform:none}
-  .f small{display:block;font-size:12px;color:var(--soft)}.f strong{font-size:16px}
+  .grid small{display:block;font-size:12px;color:var(--acc)}.grid strong{display:block;font:700 14.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--deep);line-height:1.4}
   .ok{width:26px;height:26px;flex:none;stroke:var(--acc);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
-  .count div{background:linear-gradient(180deg,#2B9294,#1D6B70);color:#fff;border-radius:14px;padding:8px 2px}
+  .count div{background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);color:#fff;border-radius:14px;padding:8px 2px}
   .count b{display:block;font:700 22px 'Readex Pro',sans-serif}.count span{font-size:11px;color:#E8F8F5}
   .row2{display:flex;gap:10px}.row2>*{flex:1}
   .notif{position:absolute;top:46px;left:12px;right:12px;z-index:3;background:rgba(255,255,255,.96);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(29,107,112,.22);transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
@@ -127,18 +136,27 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .notif .ic{width:40px;height:40px;border-radius:12px}
   .notif b{display:block;font-size:15px}.notif span{font-size:13px;color:var(--soft)}
   .prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
-  .prog i{display:block;height:100%;width:0;background:#36C9B9;border-radius:9px}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B6E5DE,#36C9B9,#2B9294);border-radius:9px}
   .fade{opacity:0;transform:translateY(8px);transition:.6s}.fade.on{opacity:1;transform:none}
   </style>
   <!-- 4. invitation -->
   <section class="view" id="v4" aria-label="الدعوة">
    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="kick">المستندات</div><h2 style="font-size:21px">مستند جديد لـ<span class="nm"></span></h2></div><span class="pill" id="st">وصل الحين</span></div>
    <div class="card doc fade" id="docc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><h3 style="font-size:16px">دعوة معرض التخرج</h3><p class="sub" style="font-size:13px;margin:0" id="dls">جارٍ التنزيل… <span id="pct">٠٪</span></p><div class="prog"><i id="bar"></i></div></div><div class="scan" aria-hidden="true"></div></div>
-   <div class="f"><div><small>المدعو</small><strong class="nm"></strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
-   <div class="f"><div><small>المناسبة</small><strong>معرض مشاريع التخرج</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
-   <div class="f"><div><small>التاريخ</small><strong>الخميس ١٧ ديسمبر ٢٠٢٦</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
-   <div class="f"><div><small>الوقت</small><strong>١١ صباحًا – ١ ظهرًا</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
-   <div class="f"><div><small>المكان</small><strong>قاعة الجوهرة، جامعة أم القرى</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
+   <div class="inv fade" id="inv">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 60 70" style="width:30px;height:35px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#B6E5DE" stroke-width="4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="kick">معرض مشاريع التخرج ٢٠٢٦</div>
+    <h3>دعوة خاصة</h3>
+    <div class="dash" aria-hidden="true"></div>
+    <div class="f to"><small>إلى</small><strong class="nm"></strong></div>
+    <p class="f msg">يسعدنا حضورك ومشاركتنا فرحة الإنجاز</p>
+    <div class="grid">
+     <div class="f"><small>التاريخ</small><strong>الخميس ١٧ ديسمبر ٢٠٢٦</strong></div>
+     <div class="f"><small>الوقت</small><strong>١١ صباحًا – ١ ظهرًا</strong></div>
+     <div class="f"><small>المكان</small><strong>قاعة الجوهرة</strong></div>
+     <div class="f"><small>الجهة</small><strong>جامعة أم القرى</strong></div>
+    </div>
+   </div>
    <div class="count fade" id="cnt" aria-label="الوقت المتبقي على المعرض"><div><b id="cdd">–</b><span>يوم</span></div><div><b id="cdh">–</b><span>ساعة</span></div><div><b id="cdm">–</b><span>دقيقة</span></div><div><b id="cds">–</b><span>ثانية</span></div></div>
    <div class="row2 fade" id="acc"><button class="pri" type="button" data-go="5">قبول وحفظ</button></div>
   </section>
@@ -149,8 +167,8 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .map svg.pin{inset:auto;width:44px;height:56px;top:42%;left:50%;transform:translate(-50%,-100%);animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translate(-50%,-112%)}}
   .tag{position:absolute;bottom:12px;right:12px;left:12px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px rgba(29,107,112,.15)}
-  .hey{margin:0;text-align:center;font:600 17px 'Readex Pro',sans-serif;color:var(--deep);background:linear-gradient(90deg,#E8F8F5,#B6E5DE,#E8F8F5);border-radius:16px;padding:12px 14px}
-  .hey span{display:block;text-wrap:balance;font:500 13.5px 'IBM Plex Sans Arabic',sans-serif;color:var(--acc);margin-top:4px}
+  .hey{margin:0;text-align:center;font:600 17px 'Readex Pro',sans-serif;color:#fff;background:linear-gradient(135deg,#36C9B9 0%,#2B9294 45%,#1D6B70 100%);border-radius:18px;padding:14px;box-shadow:0 10px 22px rgba(29,107,112,.22)}
+  .hey span{display:block;text-wrap:balance;font:500 13.5px 'IBM Plex Sans Arabic',sans-serif;color:#E8F8F5;margin-top:4px}
   .tag strong{display:block}.tag span{font-size:13px;color:var(--soft)}
   .team ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:14px}
   </style>
@@ -160,7 +178,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
    <p class="hey">فريق HealthVault متحمّس لشوفتك ✨<span>حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸</span></p>
    <div class="map" role="img" aria-label="رسم توضيحي لموقع قاعة الجوهرة">
     <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="#B6E5DE"/><path d="M-10 140 C80 120 140 170 230 130 S360 70 420 90" stroke="#fff" stroke-width="18" fill="none"/><path d="M120 -10 L160 220" stroke="#fff" stroke-width="12"/><path d="M300 -10 L270 220" stroke="#fff" stroke-width="10"/><rect x="20" y="15" width="80" height="55" rx="10" fill="#E8F8F5"/><rect x="185" y="25" width="70" height="60" rx="10" fill="#E8F8F5"/><rect x="320" y="15" width="70" height="45" rx="10" fill="#E8F8F5"/></svg>
-    <svg class="pin" viewBox="0 0 46 58" aria-hidden="true"><path d="M23 2C11 2 3 11 3 22c0 15 20 33 20 33s20-18 20-33C43 11 35 2 23 2Z" fill="#1D6B70"/><path d="M12 23h5l3-6 4 11 3-5h6" stroke="#B6E5DE" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="pin" viewBox="0 0 46 58" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36C9B9"/><stop offset=".5" stop-color="#2B9294"/><stop offset="1" stop-color="#1D6B70"/></linearGradient></defs><path d="M23 2C11 2 3 11 3 22c0 15 20 33 20 33s20-18 20-33C43 11 35 2 23 2Z" fill="url(#pg)"/><path d="M12 23h5l3-6 4 11 3-5h6" stroke="#B6E5DE" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="tag"><strong>قاعة الجوهرة</strong><span>جامعة أم القرى، مكة المكرمة</span></div>
    </div>
    <div class="row2">
@@ -210,7 +228,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   function extract() {
     tt.forEach(clearTimeout); tt = []; clearInterval(timer);
     const fs = [...document.querySelectorAll('#v4 .f')], st = $('#st'), doc = $('#docc'), nt = $('#notif');
-    [...fs, doc, $('#cnt'), $('#acc')].forEach(x => x.classList.remove('on'));
+    [...fs, doc, $('#inv'), $('#cnt'), $('#acc')].forEach(x => x.classList.remove('on'));
     doc.classList.remove('run'); $('#bar').style.width = '0'; $('#pct').textContent = '٠٪'; $('#dls').firstChild.textContent = 'جارٍ التنزيل… ';
     st.textContent = 'وصل الحين';
     tt.push(setTimeout(() => nt.classList.add('on'), 250));
@@ -223,9 +241,9 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
         if (v >= 100) {
           clearInterval(timer);
           $('#dls').firstChild.textContent = 'تم التنزيل · دعوة خاصة باسمك '; $('#pct').textContent = '';
-          doc.classList.add('run'); st.textContent = 'جارٍ القراءة…';
-          fs.forEach((f, i) => tt.push(setTimeout(() => f.classList.add('on'), 500 + i * 450)));
-          const end = 500 + fs.length * 450;
+          doc.classList.add('run'); st.textContent = 'جارٍ القراءة…'; $('#inv').classList.add('on');
+          fs.forEach((f, i) => tt.push(setTimeout(() => f.classList.add('on'), 700 + i * 380)));
+          const end = 700 + fs.length * 380;
           tt.push(setTimeout(() => { st.textContent = 'بانتظار مراجعتك'; $('#cnt').classList.add('on'); }, end));
           tt.push(setTimeout(() => $('#acc').classList.add('on'), end + 300));
         }
