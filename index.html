@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دعوة HealthVault</title>
-<meta name="claude:search" content="دعوة إلكترونية تفاعلية لمعرض مشاريع التخرج على شكل تطبيق جوال: الضيف ينشئ حسابًا باسمه، ثم يخمّن المشروع من تلميحات قبل كشف اسمه، ثم تفتح له دعوة شخصية بتفاصيل الموعد والمكان. ألوان فيروزي ونعناعي داخل إطار جوال.">
+<meta name="claude:search" content="دعوة إلكترونية تفاعلية لمعرض مشاريع التخرج على شكل تطبيق جوال: الضيف ينشئ حسابًا باسمه، ثم يرى لمحة تشويقية عن المشروع واسمه مخفي، ثم تفتح له دعوة شخصية بتفاصيل الموعد والمكان. ألوان فيروزي ونعناعي داخل إطار جوال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,67 +73,35 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   <style>
   .hello{display:flex;align-items:center;gap:12px}
   .av{width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 20px 'Readex Pro',sans-serif;flex:none}
-  .hints{display:flex;flex-direction:column;gap:10px}
-  .hint{display:none;gap:12px;align-items:flex-start}
-  .hint.on{display:flex;animation:in .45s ease both}
-  .hint b{font:700 13px 'Readex Pro',sans-serif;color:#fff;background:var(--acc);border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;flex:none}
-  .hint p{margin:2px 0 0;font-size:16px}
-  .opts{display:grid;gap:10px}
-  .opt{background:#fff;color:var(--ink);border:2px solid var(--line);justify-content:flex-start;padding:0 18px;font-weight:500}
-  .opt.no{border-color:#E8A39C;background:#FDF1F0;animation:shake .35s}
-  @keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
-  .msg{min-height:22px;margin:0;font-size:14px;color:var(--soft);text-align:center}
+  .tz{display:flex;flex-direction:column;gap:18px;padding:18px 0 8px}
+  .tz p{margin:0;font:600 25px/1.5 'Readex Pro',sans-serif;opacity:0;transform:translateY(10px);transition:.6s}
+  .tz p.on{opacity:1;transform:none}
+  .tz p span{color:var(--acc)}
+  .secret{background:linear-gradient(180deg,#12504D,#0C3B39);color:#fff;border-radius:26px;padding:34px 18px;text-align:center;position:relative;overflow:hidden;opacity:0;transition:.6s}
+  .secret.on{opacity:1}
+  .secret svg{width:56px;height:66px}
+  .blur{font:700 32px Inter,sans-serif;direction:ltr;filter:blur(9px);user-select:none;margin:6px 0 2px;letter-spacing:-1px}
+  .secret small{color:#9FE0D6;font-size:14px}
+  .shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(159,224,214,.25) 50%,transparent 70%);animation:sh 2.6s ease-in-out infinite}
+  @keyframes sh{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+  #go4{opacity:0;transition:.5s}#go4.on{opacity:1}
   </style>
-  <!-- 2. guess -->
-  <section class="view" id="v2" aria-label="خمّن المشروع">
+  <!-- 2. teaser -->
+  <section class="view" id="v2" aria-label="لمحة عن المشروع">
    <div class="hello"><div class="av" id="av" aria-hidden="true">؟</div><div><div class="kick">تم إنشاء الحساب</div><h2 style="font-size:22px">أهلًا <span class="nm"></span></h2></div></div>
-   <div class="card">
-    <h3 style="font-size:20px">قبل الدعوة: خمّن وش فكرة تطبيقنا؟</h3>
-    <p class="sub" style="margin-top:4px">عندك أربع تلميحات، وكل تلميح يقرّبك أكثر. خمّن متى ما عرفت.</p>
+   <div class="tz" id="tz">
+    <p>تقاريرك، تحاليلك، أدويتك…</p>
+    <p>وين حاطّها؟</p>
+    <p>اشتغلنا سنة كاملة على شي <span>بيغيّر جوابك.</span></p>
    </div>
-   <div class="hints" id="hints">
-    <div class="hint"><b>١</b><p>يحل مشكلة يعاني منها ٦٩٪ من الناس اللي سألناهم.</p></div>
-    <div class="hint"><b>٢</b><p>له علاقة بالأوراق اللي تطلع لك من المستشفى والعيادة.</p></div>
-    <div class="hint"><b>٣</b><p>تصوّر الورقة، والذكاء الاصطناعي يفهمها ويرتبها لك.</p></div>
-    <div class="hint"><b>٤</b><p>تسأله "متى آخر تحليل سكر سويته؟" ويجاوبك.</p></div>
-   </div>
-   <button class="link" id="more" type="button">تلميح ثاني</button>
-   <div class="opts" id="opts">
-    <button class="opt" type="button" data-a="0">تطبيق لحجز مواعيد المستشفى</button>
-    <button class="opt" type="button" data-a="1">تطبيق يجمع سجلاتك الطبية في مكان واحد</button>
-    <button class="opt" type="button" data-a="0">تطبيق استشارات مع دكتور أونلاين</button>
-   </div>
-   <p class="msg" id="msg" role="status"></p>
-  </section>
-
-  <style>
-  .reveal{text-align:center;padding-top:14px}
-  .logo{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
-  @keyframes pop{from{transform:scale(.3);opacity:0}}
-  .word{font:700 38px Inter,sans-serif;direction:ltr;letter-spacing:-1px;margin-top:6px}
-  .word b{color:var(--acc)}
-  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .feat div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;font-size:14px;line-height:1.45;opacity:0;animation:in .5s ease forwards}
-  .feat strong{display:block;font-size:15px;margin:6px 0 2px}
-  .feat svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  </style>
-  <!-- 3. reveal -->
-  <section class="view" id="v3" aria-label="كشف المشروع">
-   <div class="reveal">
-    <div class="kick" id="rv">صح عليك!</div>
-    <h2 style="font-size:20px;margin-top:4px">فكرتنا: سجلّك الصحي كله في مكان واحد</h2>
-    <svg class="logo" width="76" height="88" viewBox="0 0 60 70" aria-hidden="true" style="margin-top:10px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="#0F3D38"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#9FE0D6" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="word">Health<b>Vault</b></div>
-    <p class="sub">تطبيق جوال يجمع سجلاتك الطبية في مكان واحد.</p>
-   </div>
-   <div class="feat">
-    <div style="animation-delay:.5s"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg><strong>ارفع مستنداتك</strong>صور وتقارير وتحاليل</div>
-    <div style="animation-delay:.7s"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/></svg><strong>استخراج ذكي</strong>الأدوية والنتائج والتواريخ</div>
-    <div style="animation-delay:.9s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><strong>أنت تراجع</strong>ما يُحفظ شيء بدون موافقتك</div>
-    <div style="animation-delay:1.1s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><strong>ابحث واسأل</strong>ونتائجك كرسوم بيانية</div>
+   <div class="secret" id="secret">
+    <div class="shine" aria-hidden="true"></div>
+    <svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="3"/><rect x="21" y="33" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M25 33v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <div class="blur" aria-hidden="true">HealthVault</div>
+    <small>ينكشف كامل يوم المعرض</small>
    </div>
    <div class="grow"></div>
-   <button class="pri" type="button" data-go="4">افتح دعوتك</button>
+   <button class="pri" type="button" data-go="4" id="go4">افتح دعوتك</button>
   </section>
 
   <style>
@@ -210,20 +178,17 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   function show(n) {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v' + n));
     const v = $('#v' + n); if (v) v.scrollTop = 0;
-    if (n === 2) startHints();
+    if (n === 2) teaser();
     if (n === 4) extract();
   }
-  function startHints() {
-    hintN = 0;
-    document.querySelectorAll('.hint').forEach(h => h.classList.remove('on'));
-    document.querySelectorAll('.opt').forEach(o => o.classList.remove('no'));
-    $('#msg').textContent = '';
-    nextHint();
-  }
-  function nextHint() {
-    const hs = document.querySelectorAll('.hint');
-    if (hintN < hs.length) hs[hintN++].classList.add('on');
-    $('#more').hidden = hintN >= hs.length;
+  let tt = [];
+  function teaser() {
+    tt.forEach(clearTimeout); tt = [];
+    const ps = [...document.querySelectorAll('#tz p')], sec = $('#secret'), go = $('#go4');
+    ps.forEach(x => x.classList.remove('on')); sec.classList.remove('on'); go.classList.remove('on');
+    ps.forEach((x, i) => tt.push(setTimeout(() => x.classList.add('on'), 400 + i * 1100)));
+    tt.push(setTimeout(() => sec.classList.add('on'), 400 + ps.length * 1100));
+    tt.push(setTimeout(() => go.classList.add('on'), 1000 + ps.length * 1100));
   }
   function extract() {
     const fs = [...document.querySelectorAll('#v4 .f')], st = $('#st'), doc = $('#v4 .doc');
@@ -243,18 +208,6 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     $('#err').textContent = '';
     try { localStorage.setItem('hv_name', n); } catch (_) {}
     setName(n); show(2);
-  });
-  $('#more').addEventListener('click', nextHint);
-  $('#opts').addEventListener('click', e => {
-    const b = e.target.closest('.opt'); if (!b) return;
-    if (b.dataset.a === '1') {
-      $('#rv').textContent = hintN <= 1 ? 'من أول تلميح! صح عليك' : 'صح عليك!';
-      show(3);
-    } else {
-      b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-      $('#msg').textContent = hintN < 4 ? 'قريب… خذ تلميح ثاني وجرّب' : 'لا، جرّب مرة ثانية';
-      if (hintN < 4) nextHint();
-    }
   });
   document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(+b.dataset.go); });
   $('#reset').addEventListener('click', () => {
