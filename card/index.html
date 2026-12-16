@@ -29,7 +29,7 @@ canvas{width:100%;height:auto;border-radius:22px;display:block}
 </head>
 <body>
 <main>
- <div><h1>دعوة خاصة باسم الضيف</h1><p class="sub">اكتبي الاسم، وتطلع لك الدعوة صورة جاهزة ترسلينها.</p></div>
+ <div><h1>دعوة خاصة باسم الضيف</h1><p class="sub">اكتبي الاسم، وتطلع لك بطاقة دعوة صورة جاهزة ترسلينها.</p></div>
  <div class="box">
   <label for="nm">اسم الضيف</label>
   <input id="nm" placeholder="مثلًا: أ. نورة" autocomplete="off" maxlength="40">
@@ -38,11 +38,11 @@ canvas{width:100%;height:auto;border-radius:22px;display:block}
    <button class="sec" id="sh" type="button">مشاركة</button>
   </div>
  </div>
- <canvas id="cv" width="1080" height="1920" role="img" aria-label="معاينة الدعوة"></canvas>
- <p class="hint">الصورة بمقاس ١٠٨٠×١٩٢٠، تصلح للواتساب والستوري.</p>
+ <canvas id="cv" width="1080" height="1350" role="img" aria-label="معاينة الدعوة"></canvas>
+ <p class="hint">الصورة بمقاس ١٠٨٠×١٣٥٠، تصلح للواتساب والإنستقرام.</p>
 </main>
 <script>
-const W = 1080, H = 1920, cv = document.getElementById('cv'), x = cv.getContext('2d');
+const W = 1080, H = 1350, cv = document.getElementById('cv'), x = cv.getContext('2d');
 const nm = document.getElementById('nm');
 const SHIELD = new Path2D('M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z');
 const PULSE = new Path2D('M14 36h9l4-9 6 16 4-7h9');
@@ -56,56 +56,46 @@ function fit(t, w, size, min, weight, fam) { let s = size; font(weight, s, fam);
 function draw() {
   const name = nm.value.trim() || 'اسم الضيف';
   x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H);
-  // background
-  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#E8F8F5'); g.addColorStop(1, '#B6E5DE');
+  let g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#E8F8F5'); g.addColorStop(.55, '#B6E5DE'); g.addColorStop(1, '#36C9B9');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  // phone
-  x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 70; x.shadowOffsetY = 36;
-  x.fillStyle = '#111111'; rr(90, 60, 900, 1800, 120); x.fill(); x.restore();
-  x.fillStyle = '#E8F8F5'; rr(114, 84, 852, 1752, 98); x.fill();
-  x.fillStyle = '#111111'; rr(430, 108, 220, 62, 31); x.fill();
-  // status bar
-  x.fillStyle = '#1D6B70'; x.font = "600 34px Inter"; x.direction = 'ltr'; x.textAlign = 'left'; x.fillText('11:00', 190, 152);
-  for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(800 + i * 30, 140, 11, 0, 7); x.fill(); }
-  rr(895, 124, 16, 30, 4); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(980, 120, 220, 0, 7); x.fill();
+  x.fillStyle = 'rgba(29,107,112,.10)'; x.beginPath(); x.arc(90, 1270, 260, 0, 7); x.fill();
+  // card
+  x.save(); x.shadowColor = 'rgba(29,107,112,.22)'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+  x.fillStyle = '#fff'; rr(60, 60, 960, 1230, 56); x.fill(); x.restore();
+  g = x.createLinearGradient(60, 0, 1020, 0); g.addColorStop(0, '#B6E5DE'); g.addColorStop(.5, '#36C9B9'); g.addColorStop(1, '#B6E5DE');
+  x.save(); rr(60, 60, 960, 1230, 56); x.clip(); x.fillStyle = g; x.fillRect(60, 60, 960, 18); x.restore();
   // logo
-  x.save(); x.shadowColor = 'rgba(29,107,112,.3)'; x.shadowBlur = 40; x.shadowOffsetY = 18;
-  g = x.createLinearGradient(0, 220, 0, 390); g.addColorStop(0, '#2B9294'); g.addColorStop(1, '#1D6B70');
-  x.fillStyle = g; rr(455, 220, 170, 170, 52); x.fill(); x.restore();
-  x.save(); x.translate(540 - 30 * 1.7, 305 - 35 * 1.7); x.scale(1.7, 1.7);
+  g = x.createLinearGradient(0, 110, 0, 240); g.addColorStop(0, '#2B9294'); g.addColorStop(1, '#1D6B70');
+  x.fillStyle = g; rr(475, 110, 130, 130, 40); x.fill();
+  x.save(); x.translate(540 - 30 * 1.3, 175 - 35 * 1.3); x.scale(1.3, 1.3);
   x.lineJoin = 'round'; x.lineCap = 'round';
   x.strokeStyle = '#B6E5DE'; x.lineWidth = 3.4; x.stroke(SHIELD);
   x.strokeStyle = '#fff'; x.lineWidth = 3.6; x.stroke(PULSE); x.restore();
   // titles
-  x.fillStyle = '#2B9294'; font(600, 32); txt('معرض مشاريع التخرج ٢٠٢٦', 540, 460);
-  x.fillStyle = '#1D6B70'; font(700, 70, 'r'); txt('دعوة خاصة', 540, 548);
-  // name card
-  x.fillStyle = '#fff'; rr(164, 590, 752, 200, 40); x.fill();
-  x.strokeStyle = '#B6E5DE'; x.lineWidth = 3; x.stroke();
-  x.fillStyle = '#2B9294'; font(500, 30); txt('إلى', 540, 650);
-  x.fillStyle = '#1D6B70'; fit(name, 680, 68, 36, 700, 'r'); txt(name, 540, 740);
-  x.fillStyle = '#1D6B70'; font(500, 32); txt('يسعدنا حضورك ومشاركتنا فرحة الإنجاز', 540, 850);
-  // fields
-  const F = [['المناسبة', 'معرض مشاريع التخرج'], ['التاريخ', 'الخميس ١٧ ديسمبر ٢٠٢٦'], ['الوقت', '١١ صباحًا – ١ ظهرًا'], ['المكان', 'قاعة الجوهرة، جامعة أم القرى']];
+  x.fillStyle = '#2B9294'; font(600, 30); txt('معرض مشاريع التخرج ٢٠٢٦', 540, 300);
+  x.fillStyle = '#1D6B70'; font(700, 66, 'r'); txt('دعوة خاصة', 540, 382);
+  x.fillStyle = '#B6E5DE'; rr(490, 412, 100, 6, 3); x.fill();
+  x.fillStyle = '#2B9294'; font(500, 28); txt('إلى', 540, 470);
+  x.fillStyle = '#1D6B70'; fit(name, 800, 66, 36, 700, 'r'); txt(name, 540, 548);
+  x.fillStyle = '#1D6B70'; font(500, 31); txt('يسعدنا حضورك ومشاركتنا فرحة الإنجاز', 540, 612);
+  // details 2x2
+  const F = [['التاريخ', 'الخميس ١٧ ديسمبر ٢٠٢٦'], ['الوقت', '١١ صباحًا – ١ ظهرًا'], ['المكان', 'قاعة الجوهرة'], ['الجهة', 'جامعة أم القرى']];
   F.forEach(([k, v], i) => {
-    const Y = 890 + i * 140;
-    x.fillStyle = '#fff'; rr(164, Y, 752, 120, 34); x.fill();
-    x.strokeStyle = '#B6E5DE'; x.lineWidth = 3; x.stroke();
-    x.fillStyle = '#2B9294'; font(400, 26); txt(k, 870, Y + 44, 'right');
-    x.fillStyle = '#1D6B70'; fit(v, 560, 36, 26, 700); txt(v, 870, Y + 94, 'right');
-    x.save(); x.translate(214 - 12 * 2.4, Y + 60 - 12 * 2.4); x.scale(2.4, 2.4);
-    x.strokeStyle = '#2B9294'; x.lineWidth = 2.2; x.lineCap = 'round'; x.lineJoin = 'round';
-    x.beginPath(); x.arc(12, 12, 10, 0, 7); x.stroke(); x.stroke(CHECK); x.restore();
+    const X = i % 2 === 0 ? 550 : 120, Y = 660 + Math.floor(i / 2) * 150;
+    x.fillStyle = '#E8F8F5'; rr(X, Y, 410, 130, 30); x.fill();
+    x.fillStyle = '#2B9294'; font(500, 25); txt(k, X + 205, Y + 50);
+    x.fillStyle = '#1D6B70'; fit(v, 370, 34, 24, 700); txt(v, X + 205, Y + 100);
   });
   // team message
-  const HY = 1470;
-  g = x.createLinearGradient(164, 0, 916, 0); g.addColorStop(0, '#E8F8F5'); g.addColorStop(.5, '#B6E5DE'); g.addColorStop(1, '#E8F8F5');
-  x.fillStyle = g; rr(164, HY, 752, 160, 34); x.fill();
-  x.fillStyle = '#1D6B70'; font(600, 36, 'r'); txt('فريق HealthVault متحمّس لشوفتك ✨', 540, HY + 66);
-  x.fillStyle = '#2B9294'; fit('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 700, 29, 22, 500); txt('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 540, HY + 122);
+  const HY = 980;
+  g = x.createLinearGradient(120, 0, 960, 0); g.addColorStop(0, '#2B9294'); g.addColorStop(1, '#1D6B70');
+  x.fillStyle = g; rr(120, HY, 840, 150, 34); x.fill();
+  x.fillStyle = '#fff'; font(600, 36, 'r'); txt('فريق HealthVault متحمّس لشوفتك ✨', 540, HY + 64);
+  x.fillStyle = '#E8F8F5'; fit('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 780, 29, 22, 500); txt('حضورك يكمّل فرحتنا، ولا تنسَ نوثّق اللحظة سوا 📸', 540, HY + 116);
   // footer
-  x.fillStyle = '#2B9294'; font(400, 26); txt('كلية الحاسبات · قسم هندسة البرمجيات · جامعة أم القرى', 540, 1700);
-  x.fillStyle = '#1D6B70'; font(500, 26); txt('بإشراف: د. إناس بوقس', 540, 1745);
+  x.fillStyle = '#2B9294'; font(400, 25); txt('كلية الحاسبات · قسم هندسة البرمجيات · جامعة أم القرى', 540, 1198);
+  x.fillStyle = '#1D6B70'; font(500, 25); txt('بإشراف: د. إناس بوقس', 540, 1242);
 }
 
 function fileName() { return 'دعوة ' + (nm.value.trim() || 'خاصة') + '.png'; }
