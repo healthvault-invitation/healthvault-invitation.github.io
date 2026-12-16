@@ -36,13 +36,14 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 .ic{width:44px;height:44px;border-radius:14px;background:var(--deep);display:grid;place-items:center;flex:none}
 .ic svg{width:23px;height:23px;stroke:var(--mint);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .grow{flex:1}
-@media (max-width:440px){body{padding:0}.phone{width:100%;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0}.isl{display:none}}
+@media (max-width:440px){body{padding:8px}.phone{height:calc(100dvh - 16px);min-height:560px;border-radius:44px;padding:9px}.scr{border-radius:36px}}
 </style>
 
 <div class="phone">
  <div class="scr">
   <div class="isl" aria-hidden="true"></div>
   <div class="bar" aria-hidden="true"><span id="clock">9:41</span><span>●●● ▮</span></div>
+  <div class="notif" id="notif" role="status"><div class="ic"><svg viewBox="0 0 60 70" style="width:24px;height:28px"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>مستند جديد</b><span>وصلتك دعوة باسمك. جارٍ تنزيلها…</span></div></div>
 
   <style>
   .lock{width:84px;height:84px;border-radius:26px;background:linear-gradient(180deg,#12504D,#0C3B39);display:grid;place-items:center;margin:26px auto 6px;box-shadow:0 14px 30px rgba(12,59,57,.25)}
@@ -55,7 +56,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   </style>
   <!-- 1. sign up -->
   <section class="view on" id="v1" aria-label="إنشاء حساب">
-   <div class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg></div>
+   <div class="lock" role="img" aria-label="شعار التطبيق"><svg viewBox="0 0 60 70" style="width:48px;height:56px;fill:none;stroke:none"><path d="M30 3 55 12v20c0 17-11 29-25 35C16 61 5 49 5 32V12Z" fill="none" stroke="#9FE0D6" stroke-width="3.4"/><path d="M14 36h9l4-9 6 16 4-7h9" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div class="center">
     <div class="kick">معرض مشاريع التخرج ٢٠٢٦</div>
     <h1 style="font-size:28px;margin-top:4px">عندك دعوة مقفلة</h1>
@@ -118,18 +119,25 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
   .count div{background:linear-gradient(180deg,#12504D,#0C3B39);color:#fff;border-radius:14px;padding:8px 2px}
   .count b{display:block;font:700 22px 'Readex Pro',sans-serif}.count span{font-size:11px;color:#D5F2EC}
   .row2{display:flex;gap:10px}.row2>*{flex:1}
+  .notif{position:absolute;top:46px;left:12px;right:12px;z-index:3;background:rgba(255,255,255,.96);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(12,59,57,.22);transform:translateY(-160%);transition:transform .6s cubic-bezier(.2,1.2,.4,1)}
+  .notif.on{transform:none}
+  .notif .ic{width:40px;height:40px;border-radius:12px}
+  .notif b{display:block;font-size:15px}.notif span{font-size:13px;color:var(--soft)}
+  .prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}
+  .prog i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px}
+  .fade{opacity:0;transform:translateY(8px);transition:.6s}.fade.on{opacity:1;transform:none}
   </style>
   <!-- 4. invitation -->
   <section class="view" id="v4" aria-label="الدعوة">
-   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="kick">المستندات</div><h2 style="font-size:21px">مستند جديد لـ<span class="nm"></span></h2></div><span class="pill" id="st">جارٍ الاستخراج…</span></div>
-   <div class="card doc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><h3 style="font-size:16px">دعوة معرض التخرج</h3><p class="sub" style="font-size:13px;margin:0">دعوة خاصة باسم <span class="nm"></span></p></div><div class="scan" aria-hidden="true"></div></div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><div class="kick">المستندات</div><h2 style="font-size:21px">مستند جديد لـ<span class="nm"></span></h2></div><span class="pill" id="st">وصل الحين</span></div>
+   <div class="card doc fade" id="docc"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><div><h3 style="font-size:16px">دعوة معرض التخرج</h3><p class="sub" style="font-size:13px;margin:0" id="dls">جارٍ التنزيل… <span id="pct">٠٪</span></p><div class="prog"><i id="bar"></i></div></div><div class="scan" aria-hidden="true"></div></div>
    <div class="f"><div><small>المدعو</small><strong class="nm"></strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
    <div class="f"><div><small>المناسبة</small><strong>معرض مشاريع التخرج</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
    <div class="f"><div><small>التاريخ</small><strong>الخميس ١٧ ديسمبر ٢٠٢٦</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
    <div class="f"><div><small>الوقت</small><strong>١٠ صباحًا – ٢ ظهرًا</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
    <div class="f"><div><small>المكان</small><strong>قاعة الجوهرة، جامعة أم القرى</strong></div><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
-   <div class="count" aria-label="الوقت المتبقي على المعرض"><div><b id="cdd">–</b><span>يوم</span></div><div><b id="cdh">–</b><span>ساعة</span></div><div><b id="cdm">–</b><span>دقيقة</span></div><div><b id="cds">–</b><span>ثانية</span></div></div>
-   <div class="row2"><button class="pri" type="button" data-go="5">قبول وحفظ</button></div>
+   <div class="count fade" id="cnt" aria-label="الوقت المتبقي على المعرض"><div><b id="cdd">–</b><span>يوم</span></div><div><b id="cdh">–</b><span>ساعة</span></div><div><b id="cdm">–</b><span>دقيقة</span></div><div><b id="cds">–</b><span>ثانية</span></div></div>
+   <div class="row2 fade" id="acc"><button class="pri" type="button" data-go="5">قبول وحفظ</button></div>
   </section>
 
   <style>
@@ -190,16 +198,33 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
     tt.push(setTimeout(() => sec.classList.add('on'), 400 + ps.length * 1100));
     tt.push(setTimeout(() => go.classList.add('on'), 1000 + ps.length * 1100));
   }
+  const ar1 = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   function extract() {
-    const fs = [...document.querySelectorAll('#v4 .f')], st = $('#st'), doc = $('#v4 .doc');
-    fs.forEach(f => f.classList.remove('on'));
-    st.textContent = 'جارٍ الاستخراج…';
-    doc.classList.remove('run'); void doc.offsetWidth; doc.classList.add('run');
-    clearTimeout(timer);
-    let i = 0;
-    const step = () => { if (i < fs.length) { fs[i++].classList.add('on'); timer = setTimeout(step, 380); } else st.textContent = 'بانتظار مراجعتك'; };
-    timer = setTimeout(step, 1300);
+    tt.forEach(clearTimeout); tt = []; clearInterval(timer);
+    const fs = [...document.querySelectorAll('#v4 .f')], st = $('#st'), doc = $('#docc'), nt = $('#notif');
+    [...fs, doc, $('#cnt'), $('#acc')].forEach(x => x.classList.remove('on'));
+    doc.classList.remove('run'); $('#bar').style.width = '0'; $('#pct').textContent = '٠٪'; $('#dls').firstChild.textContent = 'جارٍ التنزيل… ';
+    st.textContent = 'وصل الحين';
+    tt.push(setTimeout(() => nt.classList.add('on'), 500));
+    tt.push(setTimeout(() => { nt.classList.remove('on'); doc.classList.add('on'); }, 3000));
+    tt.push(setTimeout(() => {
+      let v = 0;
+      timer = setInterval(() => {
+        v = Math.min(100, v + 2);
+        $('#bar').style.width = v + '%'; $('#pct').textContent = ar1(v) + '٪';
+        if (v >= 100) {
+          clearInterval(timer);
+          $('#dls').firstChild.textContent = 'تم التنزيل · دعوة خاصة باسمك '; $('#pct').textContent = '';
+          doc.classList.add('run'); st.textContent = 'جارٍ القراءة…';
+          fs.forEach((f, i) => tt.push(setTimeout(() => f.classList.add('on'), 1400 + i * 1100)));
+          const end = 1400 + fs.length * 1100;
+          tt.push(setTimeout(() => { st.textContent = 'بانتظار مراجعتك'; $('#cnt').classList.add('on'); }, end));
+          tt.push(setTimeout(() => $('#acc').classList.add('on'), end + 700));
+        }
+      }, 60);
+    }, 3600));
   }
+
 
   $('#signup').addEventListener('submit', e => {
     e.preventDefault();
